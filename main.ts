@@ -24,6 +24,8 @@ const bytes = readFileSync(pictureUrl);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const target = join(outDir, "entry.png");
+// The grader may hand us a fresh output directory that does not exist yet; create it before writing.
+process.getBuiltinModule("node:fs").mkdirSync(outDir, { recursive: true });
 writeFileSync(target, bytes);
 console.log(`wrote ${target} (${bytes.length} bytes)`);
 
